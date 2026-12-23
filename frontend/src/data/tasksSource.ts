@@ -1,10 +1,26 @@
 
 import { appMode } from '../config/appMode'
-import { demoTasks } from './demo/seed'
-import type { Task } from '../types/operations'
+
+import type {
+  Task,
+  TaskStatus,
+} from '../types/operations'
+
+import {
+  getDemoTasks,
+  updateDemoTaskStatus,
+  resetDemoTasks,
+} from './demo/tasksStore'
 
 export interface TasksDataSource {
   list(signal: AbortSignal): Promise<Task[]>
+
+  updateStatus(
+    taskId: string,
+    status: TaskStatus
+  ): Promise<Task[]>
+
+  reset(): Promise<Task[]>
 }
 
 const demoTasksSource: TasksDataSource = {
@@ -16,13 +32,20 @@ const demoTasksSource: TasksDataSource = {
       )
     }
 
-    return demoTasks.map((task) => ({
-      ...task,
-    }))
+    return getDemoTasks()
+  },
+
+  async updateStatus(taskId, status) {
+    return updateDemoTaskStatus(taskId, status)
+  },
+
+  async reset() {
+    return resetDemoTasks()
   },
 }
 
-export const tasksDataSource: TasksDataSource | null =
-  appMode === 'demo'
-    ? demoTasksSource
-    : null
+export const tasksDataSource:
+  TasksDataSource | null =
+    appMode === 'demo'
+      ? demoTasksSource
+      : null

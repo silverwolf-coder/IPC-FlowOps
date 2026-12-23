@@ -1,10 +1,26 @@
 
 import { appMode } from '../config/appMode'
-import type { Project } from '../types/operations'
-import { demoProjects } from './demo/seed'
+
+import type {
+  Project,
+  ProjectStatus,
+} from '../types/operations'
+
+import {
+  getDemoProjects,
+  updateDemoProjectStatus,
+  resetDemoProjects,
+} from './demo/projectsStore'
 
 export interface ProjectsDataSource {
   list(signal: AbortSignal): Promise<Project[]>
+
+  updateStatus(
+    projectId: string,
+    status: ProjectStatus
+  ): Promise<Project[]>
+
+  reset(): Promise<Project[]>
 }
 
 const demoProjectsSource: ProjectsDataSource = {
@@ -16,13 +32,20 @@ const demoProjectsSource: ProjectsDataSource = {
       )
     }
 
-    return demoProjects.map((project) => ({
-      ...project,
-    }))
+    return getDemoProjects()
+  },
+
+  async updateStatus(projectId, status) {
+    return updateDemoProjectStatus(projectId, status)
+  },
+
+  async reset() {
+    return resetDemoProjects()
   },
 }
 
-export const projectsDataSource: ProjectsDataSource | null =
-  appMode === 'demo'
-    ? demoProjectsSource
-    : null
+export const projectsDataSource:
+  ProjectsDataSource | null =
+    appMode === 'demo'
+      ? demoProjectsSource
+      : null

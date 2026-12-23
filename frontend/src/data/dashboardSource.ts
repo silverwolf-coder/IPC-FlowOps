@@ -1,10 +1,9 @@
 
 import { appMode } from '../config/appMode'
-import {
-  demoClients,
-  demoProjects,
-  demoTasks,
-} from './demo/seed'
+
+import { getDemoClients } from './demo/clientsStore'
+import { getDemoProjects } from './demo/projectsStore'
+import { getDemoTasks } from './demo/tasksStore'
 
 export interface DashboardSummary {
   totalClients: number
@@ -32,11 +31,34 @@ const demoDashboardSource: DashboardDataSource = {
       )
     }
 
-    const totalTasks = demoTasks.length
+    // Read the latest interactive demo state.
+    const clients = getDemoClients()
+    const projects = getDemoProjects()
+    const tasks = getDemoTasks()
 
-    const completedTasks = demoTasks.filter(
+    // Client statistics
+    const totalClients: number = clients.length
+
+    const activeClients = clients.filter(
+      (client) => client.status === 'active'
+    ).length
+
+    // Project statistics
+    const totalProjects: number = projects.length
+
+    const activeProjects = projects.filter(
+      (project) => project.status === 'active'
+    ).length
+
+    // Task statistics
+    const totalTasks: number = tasks.length
+
+    const completedTasks = tasks.filter(
       (task) => task.status === 'done'
     ).length
+
+    const remainingTasks =
+      totalTasks - completedTasks
 
     const completionRate =
       totalTasks === 0
@@ -46,21 +68,13 @@ const demoDashboardSource: DashboardDataSource = {
           )
 
     return {
-      totalClients: demoClients.length,
-
-      activeClients: demoClients.filter(
-        (client) => client.status === 'active'
-      ).length,
-
-      totalProjects: demoProjects.length,
-
-      activeProjects: demoProjects.filter(
-        (project) => project.status === 'active'
-      ).length,
-
+      totalClients,
+      activeClients,
+      totalProjects,
+      activeProjects,
       totalTasks,
       completedTasks,
-      remainingTasks: totalTasks - completedTasks,
+      remainingTasks,
       completionRate,
     }
   },
