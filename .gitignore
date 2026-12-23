@@ -1,0 +1,24 @@
+
+# Environment secrets
+**/.env
+**/.env.*
+!**/.env.example
+
+# Frontend
+**/node_modules/
+**/dist/
+**/coverage/
+
+# Laravel
+**/vendor/
+**/storage/logs/*.log
+
+# Local databases
+*.sqlite
+*.sqlite-journal
+
+# Editor and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

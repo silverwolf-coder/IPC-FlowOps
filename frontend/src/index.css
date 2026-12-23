@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+/* FlowOps — Kafka × IPC Design System */
+
+@theme {
+  /* Background */
+  --color-ipc-void: #111019;
+  --color-ipc-surface: #241A30;
+  --color-ipc-raised: #34243E;
+
+  /* Borders */
+  --color-ipc-border: #62435D;
+
+  /* Brand Colors */
+  --color-ipc-accent: #B64F86;
+  --color-ipc-rose: #E8ADC8;
+  --color-ipc-gold: #C7B48E;
+
+  /* Typography */
+  --color-ipc-text: #F7F1F6;
+  --color-ipc-muted: #C6BBCB;
+}
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--color-ipc-void);
+  color: var(--color-ipc-text);
+}
+
+button {
+  cursor: pointer;
+}
